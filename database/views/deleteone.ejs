@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delete Student</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="container py-5">
+        <div class="mx-auto" style="max-width: 760px;">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h3 class="card-title mb-3">Delete Student</h3>
+                    <p class="text-muted mb-4">Search by email to remove a student record and view remaining entries.</p>
+
+                    <form action="/deleteone" method="post" class="row g-2 align-items-center mb-4">
+                        <div class="col">
+                            <input type="email" name="email" class="form-control" placeholder="Enter email" required />
+                        </div>
+                        <div class="col-auto">
+                            <button type="submit" class="btn btn-danger">Search & Delete</button>
+                        </div>
+                    </form>
+
+                    <% if (searched) { %>
+                        <% if (student) { %>
+                            <div class="alert alert-success">
+                                ✅ Student <strong><%= student.email %></strong> was found and deleted.
+                            </div>
+                        <% } else { %>
+                            <div class="alert alert-warning">
+                                ⚠️ No student found with that email.
+                            </div>
+                        <% } %>
+
+                        <div class="mt-4">
+                            <h5>Remaining Students</h5>
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>#</th>
+                                            <th>First</th>
+                                            <th>Last</th>
+                                            <th>Email</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% if (allStudents && allStudents.length > 0) { %>
+                                            <% allStudents.forEach((s, i) => { %>
+                                                <tr>
+                                                    <td><%= i + 1 %></td>
+                                                    <td><%= s.firstName %></td>
+                                                    <td><%= s.lastName %></td>
+                                                    <td><%= s.email %></td>
+                                                </tr>
+                                            <% }) %>
+                                        <% } else { %>
+                                            <tr>
+                                                <td colspan="4" class="text-center text-muted">No students remaining.</td>
+                                            </tr>
+                                        <% } %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

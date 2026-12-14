@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Delete by ID</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+<div class="container mt-4">
+    <h4>🗑️ Delete Student by ID</h4>
+
+    <form action="/deletebyid" method="post" class="d-flex gap-2 mb-4">
+        <input type="text" name="id" class="form-control w-auto" placeholder="Enter Student ID" required />
+        <button class="btn btn-danger">Delete</button>
+    </form>
+
+    <% if (deleted) { %>
+        <% if (student) { %>
+            <div class="alert alert-success">
+                ✅ Deleted: <strong><%= student.firstName %> <%= student.lastName %></strong>
+                (<%= student.email %>)
+            </div>
+        <% } else { %>
+            <div class="alert alert-warning">⚠️ No student found with that ID.</div>
+        <% } %>
+    <% } %>
+</div>
+</body>
+</html>

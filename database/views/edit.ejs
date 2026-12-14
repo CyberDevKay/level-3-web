@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Student Email</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="container py-5">
+        <div class="mx-auto" style="max-width: 520px;">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h3 class="card-title mb-3">Update Student Email</h3>
+                    <p class="text-muted mb-4">Enter the current email and the new email address to update the student record.</p>
+                    <form action="/edited" method="post" class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label" for="formerEmail">Current email</label>
+                            <input id="formerEmail" type="email" name="formerEmail" class="form-control" placeholder="current email" required />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="newEmail">New email</label>
+                            <input id="newEmail" type="email" name="newEmail" class="form-control" placeholder="new email" required />
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-success w-100">Update Email</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

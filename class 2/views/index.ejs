@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EJS</title>
+</head>
+<body>
+    <h1>Welcome to EJS</h1>
+    <p>Embedded Javascript</p>
+
+
+    <h1>My name is <%= name %> </h1>
+
+    <% if (name == 'John'){ %>
+        <h1>My name is Ojebode John</h1>
+    <%} else { %>
+        <h1>my name is not ojebode john but <%= name %></h1>
+    <%} %>
+
+    <!-- <% for (let i = 0; i <= 100; i++){ %>
+        <h1><%=+ i %></h1>
+    <%}%> -->
+
+    <% for (let k=1; k <= 200; k++){ %>
+        <p style="background-color: blue;"<%=+ k %></p>
+        <% if (k%5 == 0) { %>
+            <h1 style="background-color: yellow;"><%=+ k %> is a divisible by 5</h1>
+        <%} else if(k%2 == 0){ %>
+            <h1 style="background-color: green;"><%=+ k %> is an even number</h1>
+        <%} else { %>
+            <h1 style="background-color: red;"><%=+ k %> is an odd number</h1>
+        <%} %>
+    <%}%>
+</body>
+</html>

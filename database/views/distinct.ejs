@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Distinct Values</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+<div class="container mt-4">
+    <h4>🔍 Get Distinct Values</h4>
+
+    <form action="/distinct" method="post" class="d-flex gap-2 mb-4">
+        <select name="field" class="form-select w-auto" required>
+            <option value="">-- Select a field --</option>
+            <% fields.forEach(f => { %>
+                <option value="<%= f %>" <%= field === f ? 'selected' : '' %>><%= f %></option>
+            <% }) %>
+        </select>
+        <button class="btn btn-info text-white">Get Distinct</button>
+    </form>
+
+    <% if (values) { %>
+        <h6>Distinct values for <strong>"<%= field %>"</strong> (<%= values.length %> unique):</h6>
+        <ul class="list-group mt-2">
+            <% values.forEach(v => { %>
+                <li class="list-group-item"><%= v %></li>
+            <% }) %>
+        </ul>
+    <% } %>
+</div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Document</title>
+</head>
+<body>
+<!-- /http://localhost:3100/api/user/register -->
+<!-- <form action="" method="POST"> -->
+<input type="text" name="firstName" id="firstName" />
+<input type="text" name="lastName" id="lastName" />
+<input type="text" name="email" id="email" />
+<input type="password" name="password" id="password" />
+<button onclick="submit()">Submit</button>
+<!-- </form> -->
+</body>
+<script>
+const submit = async () => {
+    const firstName = document.getElementById("firstName").value;
+    const lastName = document.getElementById("lastName").value;
+const email = document.getElementById("email").value;
+const password = document.getElementById("password").value;
+
+    console.log({ firstName, lastName, email, password });
+const res = await fetch("http://localhost:3100/api/user/register", {
+method: "POST",
+headers: {
+    "Content-Type": "application/json",
+},
+body: JSON.stringify({
+    firstName,
+    lastName,
+    email,
+    password,
+}),
+});
+const data = await res.json();
+console.log(data);
+if (data.token) {
+        window.location.href = "login.html";
+    } else {
+        alert(data.message);
+    }
+};
+</script>
+</html>

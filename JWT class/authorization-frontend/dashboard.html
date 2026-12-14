@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Document</title>
+</head>
+<body>
+welcome <span id="userInfo"></span>
+</body>
+<script>
+const getUser = async () => {
+    const token = localStorage.getItem("token");
+    const res = await fetch("http://localhost:3100/api/user/dashboard", {
+    method: "GET",
+    headers: {
+        Authorization: `Bearer ${token}`,
+    },
+    });
+};
+getUser();
+</script>
+</html>

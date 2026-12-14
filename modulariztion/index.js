@@ -1,9 +1,11 @@
+require('dotenv').config();
+
 const express = require('express');
 const app = express();
 const port = 4444;
 const mongoose = require('mongoose');
 const ejs = require('ejs');
-const dbURL = 'mongodb+srv://Kenny001:kay001@cluster0.gxyc9uv.mongodb.net/?appName=Cluster0';
+const dbURL = process.env.MONGODB_URI;
 const userRoute = require('./routes/user.route');
 
 app.use(express.json());

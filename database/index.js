@@ -1,11 +1,11 @@
+require('dotenv').config();
+
 const express = require('express');
 const app = express();
 const port = 3000;
 const mongoose = require('mongoose');
 const userModel = require('./models/user.model');
-const dbURL = 'mongodb+srv://Kenny001:kay001@cluster0.gxyc9uv.mongodb.net/?appName=Cluster0'
-
-// const dbURL = 'mongodb+srv://Kenny001:kay001@cluster0.gxyc9uv.mongodb.net/users?appName=Cluster0' for dbNAME in connection string
+const dbURL = process.env.MONGODB_URI;
 
 app.set('view engine', 'ejs');
 app.use(express.urlencoded({ extended: true }));
